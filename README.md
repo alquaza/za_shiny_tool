@@ -48,11 +48,12 @@ If your board has the RGB LED on GPIO48, it should show the modes via the light 
 - Mode 1 (blue): TURBO A - spams A only (reactivates Lysandre lab teleporters)
 - Mode 2 (green): BENCH - repeats a sequence of joystick down and A presses (reactivates benches repeatedly, also works for the wild zone 3 building)
 - Mode 3 (red): DOWN - holds the joystick down and spams A (used for wild zone 3 stairs, button spam is just to prevent screen sleep which can apparently happen even when you're holding the joystick)
+- Mode 4 (purple): BATTLE - holds L for 100 ms, then presses A for 100 ms while still holding L, releases both, pauses for 300 ms, then repeats
 
 Options for changing modes:
 
 1. Press the BOOT button on the board to step to the next mode (hold BOOT for 1 second then let go to press L+R once for controller pairing with your switch)
-2. Alternatively, with the COM/UART port connected to a computer (the other port still connected to the switch), open a serial monitor at 115200 baud and type 0, 1, 2 or 3 (type g to press L+R once)
+2. Alternatively, with the COM/UART port connected to a computer (the other port still connected to the switch), open a serial monitor at 115200 baud and type 0, 1, 2, 3 or 4 (type g to press L+R once)
 
 ## Credit
 
