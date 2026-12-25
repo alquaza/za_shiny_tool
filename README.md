@@ -47,7 +47,7 @@ If your board has the RGB LED on GPIO48, it should show the modes via the light 
 - Mode 0 (white): PAUSED - sends nothing (default on startup or reset)
 - Mode 1 (blue): TURBO A - spams A only (reactivates Lysandre lab teleporters)
 - Mode 2 (green): BENCH - repeats a sequence of joystick down and A presses (reactivates benches repeatedly, also works for the wild zone 3 building)
-- Mode 3 (red): DOWN - holds the joystick down and spams A (used for wild zone 3 stairs, button spam is just to prevent screen sleep)
+- Mode 3 (red): DOWN - holds the joystick down and spams A (used for wild zone 3 stairs, button spam is just to prevent screen sleep which can apparently happen even when you're holding the joystick)
 
 Options for changing modes:
 
@@ -60,8 +60,30 @@ Options for changing modes:
 
 ## Uses
 
-### Ones I've tested
+### Areas I've tried
 
-Wild zone 3 building stairs (only requires holding joystick down, but just use mode 1, the spamming A doesn't matter)
+Wild zone 3 building stairs (use mode 3):
 
-- Rerolls: litleo (including alpha), pancham, skiddo, fletchling, flabebe, pidgey,
+- litleo (alpha), pancham, skiddo, fletchling, flabebe, pidgey, espurr, pikachu, swirlix, spritzee, scatterbug/ vivillon (building just outside wild zone), budew, goomy (during rain)
+
+Wild zone 18 roof bench:
+
+- bagon/salamence (alpha), fennekin, noibat/noivern, swablu/altaria, lopunny (alpha)
+
+### Some I haven't tried yet
+
+Lysandre Lab teleporters (use mode 1):
+
+- beldum/metang, honedge/doublade, ekans/arbok, noivern, houndoor/houndoom, elektrike/manectric
+
+Wild zones 20 (multiple bench options), 12, 10, 6/11 (bench between the two), 14, 2, 8
+
+Magenta sector 7 rooftop bench:
+
+- ralts, eevee, abra, dedenne, buneary, shuppet
+
+Magenta sector 8 rooftop bench:
+
+- dratini, eevee, bellsprout, emolga
+
+There was also a rooftop bench somewhere that I saw at one point that had a larvitar spawn
