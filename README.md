@@ -44,9 +44,10 @@ See some online guides and such for information on shiny hunting, I won't go ove
 
 If your board has the RGB LED on GPIO48, it should show the modes via the light colour as well.
 
-- Mode 0 (red): PAUSED - sends nothing (default on startup or reset)
-- Mode 1 (blue): TURBO A - spams A only (reactivates Lysandre lab teleporters repeatedly)
-- Mode 2 (green): BENCH - holds the left stick DOWN and spams A (reactivates benches repeatedly, also works for the wild zone 3 building)
+- Mode 0 (white): PAUSED - sends nothing (default on startup or reset)
+- Mode 1 (blue): TURBO A - spams A only (reactivates Lysandre lab teleporters)
+- Mode 2 (green): BENCH - repeats a sequence of joystick down and A presses (reactivates benches repeatedly, also works for the wild zone 3 building)
+- Mode 3 (red): DOWN - holds the joystick down and spams A (used for wild zone 3 stairs, button spam is just to prevent screen sleep)
 
 Options for changing modes:
 
