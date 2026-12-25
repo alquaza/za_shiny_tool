@@ -15,6 +15,7 @@ const uint32_t A_PRESS_MS = 100;     // how long A is held down on each tap
 const uint32_t A_RELEASE_MS = 300;   // gap between taps
 const uint32_t PAIR_PRESS_MS = 500;  // how long L+R is held for the 'g' command / long press
 const uint32_t LONG_PRESS_MS = 1000; // hold BOOT at least this long to press L+R
+const uint32_t DEBOUNCE_MS = 200;    // after BOOT is pressed or released, ignore it for this long (bounce)
 
 // ---------- Pins ----------
 const uint8_t MODE_BUTTON_PIN = 0; // the BOOT button on ESP32-S3 dev boards
@@ -74,8 +75,10 @@ void handleBootButton()
   static uint32_t pressStart = 0;
   bool pressed = (digitalRead(MODE_BUTTON_PIN) == LOW);
   uint32_t now = millis();
-  if (pressed != lastPressed && now - lastChange > 50)
-  { // 50 ms debounce
+  // Debounce: act on the first change, then ignore the button for DEBOUNCE_MS
+  // (this window restarts on both press and release).
+  if (pressed != lastPressed && now - lastChange > DEBOUNCE_MS)
+  {
     lastChange = now;
     lastPressed = pressed;
     if (pressed)
