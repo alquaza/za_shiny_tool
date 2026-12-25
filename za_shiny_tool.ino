@@ -12,9 +12,9 @@ NSGamepad Gamepad;
 
 // ---------- Timing you can tweak ----------
 const uint32_t A_PRESS_MS = 100;     // how long A is held down on each tap
-const uint32_t A_RELEASE_MS = 300;   // gap between taps
+const uint32_t A_RELEASE_MS = 400;   // gap between taps
 const uint32_t BENCH_DOWN_MS = 1000; // BENCH: how long the stick is held down
-const uint32_t BENCH_PAUSE_MS = 300; // BENCH: no input after the stick and after the A taps
+const uint32_t BENCH_PAUSE_MS = 100; // BENCH: no input after the stick and after the A taps
 const uint32_t BENCH_A_MS = 5000;    // BENCH: how long A is tapped for
 const uint32_t PAIR_PRESS_MS = 500;  // how long L+R is held for the 'g' command / long press
 const uint32_t LONG_PRESS_MS = 1000; // hold BOOT at least this long to press L+R
