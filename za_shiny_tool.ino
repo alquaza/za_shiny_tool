@@ -16,8 +16,8 @@ const uint32_t A_RELEASE_MS = 400;   // gap between taps
 const uint32_t BENCH_DOWN_MS = 1000; // BENCH: how long the stick is held down
 const uint32_t BENCH_PAUSE_MS = 100; // BENCH: no input after the stick and after the A taps
 const uint32_t BENCH_A_MS = 5000;    // BENCH: how long A is tapped for
-const uint32_t L_HOLD_MS = 100;      // BATTLE: how long L is held before A is tapped (L stays held during the tap)
-const uint32_t L_PAUSE_MS = 300;     // BATTLE: no input after L and A are released, before repeating
+const uint32_t ZL_HOLD_MS = 100;     // BATTLE: how long ZL is held before A is tapped (ZL stays held during the tap)
+const uint32_t ZL_PAUSE_MS = 300;    // BATTLE: no input after ZL and A are released, before repeating
 const uint32_t PAIR_PRESS_MS = 500;  // how long L+R is held for the 'g' command / long press
 const uint32_t LONG_PRESS_MS = 1000; // hold BOOT at least this long to press L+R
 const uint32_t DEBOUNCE_MS = 200;    // after BOOT is pressed or released, ignore it for this long (bounce)
@@ -43,7 +43,7 @@ const char *MODE_NAMES[MODE_COUNT] = {
     "TURBO A (tap A)",
     "BENCH (stick down, pause, tap A, pause, repeat)",
     "DOWN (stick down + tap A)",
-    "BATTLE (hold L, tap A with L held, release both, pause, repeat)"};
+    "BATTLE (hold ZL, tap A with ZL held, release both, pause, repeat)"};
 
 Mode mode = PAUSED;
 uint32_t cycleStart = 0;
@@ -205,12 +205,12 @@ void loop()
     break;
   case BATTLE:
   {
-    // Hold L for L_HOLD_MS, then also press A for A_PRESS_MS (L still held),
-    // release both together, send nothing for L_PAUSE_MS, repeat.
-    uint32_t t = (now - cycleStart) % (L_HOLD_MS + A_PRESS_MS + L_PAUSE_MS);
-    if (t < L_HOLD_MS + A_PRESS_MS)
-      Gamepad.press(NSButton_LeftTrigger);
-    if (t >= L_HOLD_MS && t < L_HOLD_MS + A_PRESS_MS)
+    // Hold ZL for ZL_HOLD_MS, then also press A for A_PRESS_MS (ZL still held),
+    // release both together, send nothing for ZL_PAUSE_MS, repeat.
+    uint32_t t = (now - cycleStart) % (ZL_HOLD_MS + A_PRESS_MS + ZL_PAUSE_MS);
+    if (t < ZL_HOLD_MS + A_PRESS_MS)
+      Gamepad.press(NSButton_LeftThrottle); // ZL
+    if (t >= ZL_HOLD_MS && t < ZL_HOLD_MS + A_PRESS_MS)
       Gamepad.press(NSButton_A);
     break;
   }
