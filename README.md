@@ -1,34 +1,66 @@
 # Switch Pokemon ZA Shiny Helper
 
-Uses a microcontroller (ESP32-S3) to act as a controller for switch games and spam certain pre-programmed buttons. Created specifically Pokemon Legends Z-A shiny hunting. Since shinies don't really despawn, you can let this run while you AFK and come back to a bunch of shinies.
+Uses a microcontroller (ESP32-S3) to act as a controller for the Nintendo Switch and spam certain pre-programmed buttons. Created specifically Pokemon Legends Z-A shiny hunting. Since shinies don't really despawn, you can let this run while you're AFK and (hopefully) come back to a bunch of shinies.
 
 Made by Alex with help from Claude.
 
+## Installation
 
-## Requirements
+### Requirements
+
 Hardware:
+
 - ESP32-S3 dev kit
-- Cord (make sure it can transfer data and not just power)
+- Make sure the cord can transfer data and not just power
 
-## Setup and usage
+### Setup
+
+I'm not going to go over all the steps for uploading to the ESP32, I'm sure you can find that information elsewhere or already know how if you own it.
+
 Arduino IDE settings (Tools menu):
-- Board:            ESP32S3 Dev Module
-- USB Mode:         USB-OTG (TinyUSB)
-- USB CDC On Boot:  Disabled
-- Upload Mode:      UART0 / Hardware CDC     (upload through the COM/UART port)
 
-### Patterns
+- Use the COM/UART port for uploading
+- Board: ESP32S3 Dev Module
+- USB Mode: USB-OTG (TinyUSB)
+- USB CDC On Boot: Disabled
+- Upload Mode: UART0 / Hardware CDC (upload through the COM/UART port)
+
+## Usage
+
+### How to use
+
+1. Pokemon ZA only recognizes the controller for player one, so first go into the game and position your player as needed
+2. Go back to the switch main menu (without quitting the game), navigate to: Controllers > Change Grip/Order
+3. Plug the USB/OTG port (the other one) into the switch dock (all this assumes your switch is docked)
+4. Register the ESP32 as player one by holding BOOT for at least a second and releasing (sends the signal for L+R)
+5. Register your actual switch controller as player two so that you can navigate the switch main menu
+6. Open your game again (your player two controller should immediately stop working)
+7. Press the boot button however many times as needed to activate the correct mode for what you need (see below)
+8. Simply unplug the ESP32 at any time to stop it, then activate your other controller to switch to it automatically
+
+See some online guides and such for information on shiny hunting, I won't go over all of it here. However, I will list some of the common/easy locations that I've tested at the bottom of this document.
+
+### Modes
+
 If your board has the RGB LED on GPIO48, it should show the modes via the light colour as well.
-- Mode 0 (red): PAUSED - sends nothing (default on startup or reset)
-- Mode 1 (green): BENCH - holds the left stick DOWN and taps A (reactivates benches repeatedly)
-- Mode 2 (blue): TURBO A - taps A only (reactivates Lysandre lab teleporters repeatedly)
-- Mode 3 (purple): HOLD DOWN - holds the left stick DOWN only (wild zone 3 ladder reset)
 
-### Changing modes
-- Tap the BOOT button on the board to step to the next mode
-- Hold BOOT for about 1 second, then let go: pauses and presses L+R once (for HOME > Controllers > Change Grip/Order)
-- With the COM/UART port connected to a computer, open a serial monitor at 115200 baud and type 0, 1, 2 or 3. Type g to press L+R once.
-- Always starts paused, unplug to stop it
+- Mode 0 (red): PAUSED - sends nothing (default on startup or reset)
+- Mode 1 (blue): TURBO A - spams A only (reactivates Lysandre lab teleporters repeatedly)
+- Mode 2 (green): BENCH - holds the left stick DOWN and spams A (reactivates benches repeatedly, also works for the wild zone 3 building)
+
+Options for changing modes:
+
+1. Press the BOOT button on the board to step to the next mode (hold BOOT for 1 second then let go to press L+R once for controller pairing with your switch)
+2. Alternatively, with the COM/UART port connected to a computer (the other port still connected to the switch), open a serial monitor at 115200 baud and type 0, 1, 2 or 3 (type g to press L+R once)
 
 ## Credit
+
 - switch_ESP32 by esp32beans (https://github.com/esp32beans/switch_ESP32, MIT licence). Files are already included in this project.
+
+## Uses
+
+### Ones I've tested
+
+Wild zone 3 building stairs (only requires holding joystick down, but just use mode 1, the spamming A doesn't matter)
+
+- Rerolls: litleo (including alpha), pancham, skiddo, fletchling, flabebe, pidgey,
