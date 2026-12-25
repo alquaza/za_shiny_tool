@@ -13,6 +13,9 @@ NSGamepad Gamepad;
 // ---------- Timing you can tweak ----------
 const uint32_t A_PRESS_MS = 100;     // how long A is held down on each tap
 const uint32_t A_RELEASE_MS = 300;   // gap between taps
+const uint32_t BENCH_DOWN_MS = 1000; // BENCH: how long the stick is held down
+const uint32_t BENCH_PAUSE_MS = 300; // BENCH: no input after the stick and after the A taps
+const uint32_t BENCH_A_MS = 5000;    // BENCH: how long A is tapped for
 const uint32_t PAIR_PRESS_MS = 500;  // how long L+R is held for the 'g' command / long press
 const uint32_t LONG_PRESS_MS = 1000; // hold BOOT at least this long to press L+R
 const uint32_t DEBOUNCE_MS = 200;    // after BOOT is pressed or released, ignore it for this long (bounce)
@@ -29,12 +32,14 @@ enum Mode : uint8_t
   PAUSED = 0,
   TURBO_A,
   BENCH,
+  DOWN,
   MODE_COUNT
 };
 const char *MODE_NAMES[MODE_COUNT] = {
     "PAUSED (no input)",
     "TURBO A (tap A)",
-    "BENCH (stick down + tap A)"};
+    "BENCH (stick down, pause, tap A, pause, repeat)",
+    "DOWN (stick down + tap A)"};
 
 Mode mode = PAUSED;
 uint32_t cycleStart = 0;
@@ -46,13 +51,16 @@ void showMode()
   switch (mode)
   {
   case PAUSED:
-    rgbLedWrite(RGB_BUILTIN, 8, 0, 0);
-    break;
-  case BENCH:
-    rgbLedWrite(RGB_BUILTIN, 0, 16, 0);
+    rgbLedWrite(RGB_BUILTIN, 8, 8, 8); // white
     break;
   case TURBO_A:
-    rgbLedWrite(RGB_BUILTIN, 0, 0, 16);
+    rgbLedWrite(RGB_BUILTIN, 0, 0, 16); // blue
+    break;
+  case BENCH:
+    rgbLedWrite(RGB_BUILTIN, 0, 16, 0); // green
+    break;
+  case DOWN:
+    rgbLedWrite(RGB_BUILTIN, 16, 0, 0); // red
     break;
   default:
     break;
@@ -116,7 +124,7 @@ void handleSerial()
     }
     else if (c == '?' || c == 'h' || c == 'H')
     {
-      Serial.println("0=pause 1=turbo A 2=bench g=press L+R");
+      Serial.println("0=pause 1=turbo A 2=bench 3=down g=press L+R");
       showMode();
     }
   }
@@ -162,12 +170,29 @@ void loop()
 
   switch (mode)
   {
-  case BENCH:
-    Gamepad.leftYAxis(STICK_DOWN);
+  case TURBO_A:
     if (aDown)
       Gamepad.press(NSButton_A);
     break;
-  case TURBO_A:
+  case BENCH:
+  {
+    // Stick down, pause, tap A for BENCH_A_MS (stick centred), pause, repeat.
+    // The pauses make sure down and A are never sent together.
+    uint32_t t = (now - cycleStart) % (BENCH_DOWN_MS + BENCH_PAUSE_MS + BENCH_A_MS + BENCH_PAUSE_MS);
+    if (t < BENCH_DOWN_MS)
+    {
+      Gamepad.leftYAxis(STICK_DOWN);
+    }
+    else if (t >= BENCH_DOWN_MS + BENCH_PAUSE_MS && t < BENCH_DOWN_MS + BENCH_PAUSE_MS + BENCH_A_MS)
+    {
+      uint32_t tA = t - (BENCH_DOWN_MS + BENCH_PAUSE_MS); // time since A tapping started
+      if (tA % (A_PRESS_MS + A_RELEASE_MS) < A_PRESS_MS)
+        Gamepad.press(NSButton_A);
+    }
+    break;
+  }
+  case DOWN:
+    Gamepad.leftYAxis(STICK_DOWN);
     if (aDown)
       Gamepad.press(NSButton_A);
     break;
