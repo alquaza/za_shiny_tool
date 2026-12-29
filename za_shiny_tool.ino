@@ -11,16 +11,17 @@
 NSGamepad Gamepad;
 
 // ---------- Timing you can tweak ----------
-const uint32_t A_PRESS_MS = 100;     // how long A is held down on each tap
-const uint32_t A_RELEASE_MS = 400;   // gap between taps
-const uint32_t BENCH_DOWN_MS = 1000; // BENCH: how long the stick is held down
-const uint32_t BENCH_PAUSE_MS = 100; // BENCH: no input after the stick and after the A taps
-const uint32_t BENCH_A_MS = 5000;    // BENCH: how long A is tapped for
-const uint32_t ZL_HOLD_MS = 300;     // BATTLE: how long ZL is held before A is tapped (ZL stays held during the tap)
-const uint32_t ZL_PAUSE_MS = 100;    // BATTLE: no input after ZL and A are released, before repeating
-const uint32_t PAIR_PRESS_MS = 500;  // how long L+R is held for the 'g' command / long press
-const uint32_t LONG_PRESS_MS = 1000; // hold BOOT at least this long to press L+R
-const uint32_t DEBOUNCE_MS = 200;    // after BOOT is pressed or released, ignore it for this long (bounce)
+const uint32_t A_PRESS_MS = 100;           // how long A is held down on each tap
+const uint32_t A_RELEASE_MS = 400;         // gap between taps
+const uint32_t BENCH_DOWN_MS = 1000;       // BENCH: how long the stick is held down
+const uint32_t BENCH_PAUSE_MS = 100;       // BENCH: no input after the stick and after the A taps
+const uint32_t BENCH_A_MS = 5000;          // BENCH: how long A is tapped for
+const uint32_t ZL_HOLD_MS = 300;           // BATTLE: how long ZL is held before A is tapped (ZL stays held during the tap)
+const uint32_t ZL_PAUSE_MS = 100;          // BATTLE: no input after ZL and A are released, before repeating
+const uint32_t PAIR_PRESS_MS = 500;        // how long L+R is held for the 'g' command / long press
+const uint32_t LONG_PRESS_MS = 1000;       // hold BOOT at least this long to press L+R
+const uint32_t MODE_START_DELAY_MS = 1000; // after a mode change, send no input for this long before the mode's loop starts
+const uint32_t DEBOUNCE_MS = 200;          // after BOOT is pressed or released, ignore it for this long (bounce)
 
 // ---------- Pins ----------
 const uint8_t MODE_BUTTON_PIN = 0; // the BOOT button on ESP32-S3 dev boards
@@ -46,7 +47,7 @@ const char *MODE_NAMES[MODE_COUNT] = {
     "BATTLE (hold ZL, tap A with ZL held, release both, pause, repeat)"};
 
 Mode mode = PAUSED;
-uint32_t cycleStart = 0;
+uint32_t cycleStart = 0; // when the current mode's loop starts (MODE_START_DELAY_MS after the mode change)
 uint32_t pairUntil = 0;
 
 void showMode()
@@ -79,7 +80,7 @@ void showMode()
 void setMode(Mode m)
 {
   mode = m;
-  cycleStart = millis();
+  cycleStart = millis() + MODE_START_DELAY_MS;
   showMode();
 }
 
@@ -168,14 +169,17 @@ void loop()
   handleSerial();
 
   uint32_t now = millis();
-  bool aDown = ((now - cycleStart) % (A_PRESS_MS + A_RELEASE_MS)) < A_PRESS_MS;
+  // During the start delay after a mode change, the mode sends no input.
+  bool started = (int32_t)(now - cycleStart) >= 0;
+  uint32_t elapsed = now - cycleStart; // time since the mode's loop started
+  bool aDown = (elapsed % (A_PRESS_MS + A_RELEASE_MS)) < A_PRESS_MS;
 
   // Start every report from "nothing pressed, stick centred".
   Gamepad.releaseAll();
   Gamepad.leftXAxis(STICK_CENTRE);
   Gamepad.leftYAxis(STICK_CENTRE);
 
-  switch (mode)
+  switch (started ? mode : PAUSED)
   {
   case TURBO_A:
     if (aDown)
@@ -185,7 +189,7 @@ void loop()
   {
     // Stick down, pause, tap A for BENCH_A_MS (stick centred), pause, repeat.
     // The pauses make sure down and A are never sent together.
-    uint32_t t = (now - cycleStart) % (BENCH_DOWN_MS + BENCH_PAUSE_MS + BENCH_A_MS + BENCH_PAUSE_MS);
+    uint32_t t = elapsed % (BENCH_DOWN_MS + BENCH_PAUSE_MS + BENCH_A_MS + BENCH_PAUSE_MS);
     if (t < BENCH_DOWN_MS)
     {
       Gamepad.leftYAxis(STICK_DOWN);
@@ -207,7 +211,7 @@ void loop()
   {
     // Hold ZL for ZL_HOLD_MS, then also press A for A_PRESS_MS (ZL still held),
     // release both together, send nothing for ZL_PAUSE_MS, repeat.
-    uint32_t t = (now - cycleStart) % (ZL_HOLD_MS + A_PRESS_MS + ZL_PAUSE_MS);
+    uint32_t t = elapsed % (ZL_HOLD_MS + A_PRESS_MS + ZL_PAUSE_MS);
     if (t < ZL_HOLD_MS + A_PRESS_MS)
       Gamepad.press(NSButton_LeftThrottle); // ZL
     if (t >= ZL_HOLD_MS && t < ZL_HOLD_MS + A_PRESS_MS)

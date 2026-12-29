@@ -50,6 +50,8 @@ If your board has the RGB LED on GPIO48, it should show the modes via the light 
 - Mode 3 (red): DOWN - holds the joystick down and spams A (used for wild zone 3 stairs, button spam is just to prevent screen sleep which can apparently happen even when you're holding the joystick)
 - Mode 4 (purple): BATTLE - holds ZL then presses A, releases both, pauses, and repeats (for the 1000 battles needed for shiny charm)
 
+Note that after each mode change, the board pauses for 1 second before the new mode starts. This is to ensure your stuff isn't screwed up while changing modes.
+
 Options for changing modes:
 
 1. Press the BOOT button on the board to step to the next mode (hold BOOT for 1 second then let go to press L+R once for controller pairing with your switch)
