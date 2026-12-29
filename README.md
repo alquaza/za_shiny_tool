@@ -65,28 +65,25 @@ Options for changing modes:
 
 ### Areas I've tried
 
-Wild zone 3 building stairs (use mode 3):
-
-- litleo (alpha), pancham, skiddo, fletchling, flabebe, pidgey, espurr, pikachu, swirlix, spritzee, scatterbug/ vivillon (building just outside wild zone), budew, goomy (during rain)
-
-Wild zone 18 roof bench:
-
-- bagon/salamence (alpha), fennekin, noibat/noivern, swablu/altaria, lopunny (alpha)
-
-### Some I haven't tried yet
-
 Lysandre Lab teleporters (use mode 1):
 
 - beldum/metang, honedge/doublade, ekans/arbok, noivern, houndoor/houndoom, elektrike/manectric
+- There's some weird stuff about sneaking up on them first to make them spawn before using the teleporters, I don't understand how it works at all but you should look it up before you try this
+
+Wild zone 3 building stairs (use mode 3):
+
+- litleo (alpha), pancham, skiddo, fletchling, flabebe, pidgey, espurr, pikachu, swirlix, spritzee, scatterbug/vivillon (building just outside wild zone), budew, goomy (during rain)
+
+Wild zone 18 roof bench (mode 2):
+
+- bagon/salamence (alpha), fennekin, noibat/noivern, swablu/altaria, lopunny (alpha)
+
+Take a look at Game8's interactive map of Pokemon locations (https://game8.co/games/Pokemon-Legends-Z-A/archives/557774). It's not perfect but is the only interactive map I found that at least tries to show bench ranges.
+
+### Some I haven't tried yet
 
 Wild zones 20 (multiple bench options), 12, 10, 6/11 (bench between the two), 14, 2, 8
 
-Magenta sector 7 rooftop bench:
+Various other wild zone benches
 
-- ralts, eevee, abra, dedenne, buneary, shuppet
-
-Magenta sector 8 rooftop bench:
-
-- dratini, eevee, bellsprout, emolga
-
-There was also a rooftop bench somewhere that I saw at one point that had a larvitar spawn
+Various rooftop benches where you can get ralts, eevee, abra, dratini, larvitar, and so on
